@@ -1,5 +1,8 @@
 # Mosaic Artifact
 
+For the `temp-working-version` branch, start with [WORKING_VERSION.md](WORKING_VERSION.md).
+It documents the paired compiler checkout, installed libraries, and direct benchmark commands.
+
 Repository for Mosaic artifact generation.
 
 ### Overview
