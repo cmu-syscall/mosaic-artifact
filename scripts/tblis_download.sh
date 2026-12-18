@@ -14,6 +14,9 @@ git clone https://github.com/MatthewsResearchGroup/tblis.git
 # TENSOR_ALGEBRA_LIB/tblis dir.
 
 cd tblis
-git checkout d5c9100565afa215ad28c02e2b07860d3698cb3a
-./configure --prefix=$TENSOR_ALGEBRA_LIB/tblis && make && make install
+# TBLIS v1.3.0 (June 2025), the latest 1.x release. Mosaic's generated code uses
+# the 1.x tblis_vector/tblis_scalar API, which the 2.x line removed.
+git checkout --detach v1.3.0
+git submodule update --init --recursive
+./configure --prefix=$TENSOR_ALGEBRA_LIB/tblis && make -j"${BUILD_JOBS:-2}" && make install
 
