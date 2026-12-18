@@ -39,8 +39,13 @@ case "${1:-blas}" in
     export DYNAMIC_LIB_FILES="-ltensor -lgsl -lgslcblas -lm"
     ;;
   cuda)
-    export INCLUDE_PATH=" -I/usr/local/cuda/include -I$PATH_TO_MOSAIC_ARTIFACT/tensor_algebra_systems_lib"
-    export LIB_PATH=" -L/usr/local/cuda/lib64 -Wl,-rpath,/usr/local/cuda/lib64"
+    # CUDA_HOME picks a toolkit other than /usr/local/cuda. The rpath is
+    # spelled with -Xlinker, which both gcc and nvcc accept (a CUDA build of
+    # Mosaic compiles kernels with nvcc). DISABLE_CUSPARSE_DEPRECATED hides
+    # the deprecation warnings cusparse.h prints for APIs the wrappers do not use.
+    CUDA_ROOT="${CUDA_HOME:-/usr/local/cuda}"
+    export INCLUDE_PATH=" -I$CUDA_ROOT/include -I$PATH_TO_MOSAIC_ARTIFACT/tensor_algebra_systems_lib -DDISABLE_CUSPARSE_DEPRECATED"
+    export LIB_PATH=" -L$CUDA_ROOT/lib64 -Xlinker -rpath -Xlinker $CUDA_ROOT/lib64"
     export INCLUDE_HEADERS='#include <cuda_runtime_api.h>
 #include <cusparse.h>
 #include "cuda-wrappers.h"'
